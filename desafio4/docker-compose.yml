@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  service-a:
+    build: ./service_a
+    ports:
+      - "5001:5001"
+    networks:
+      - microservices-net
+
+  service-b:
+    build: ./service_b
+    ports:
+      - "5002:5002"
+    environment:
+      - SERVICE_A_URL=http://service-a:5001/users
+    depends_on:
+      - service-a
+    networks:
+      - microservices-net
+
+networks:
+  microservices-net:
+    driver: bridge

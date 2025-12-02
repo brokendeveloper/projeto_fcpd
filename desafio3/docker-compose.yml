@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  web:
+    build: ./web
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+      - DB_HOST=db
+      - POSTGRES_DB=testdb
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    depends_on:
+      - redis
+      - db
+    networks:
+      - internal-net
+
+  redis:
+    image: redis:alpine
+    networks:
+      - internal-net
+
+  db:
+    image: postgres:13-alpine
+    environment:
+      - POSTGRES_DB=testdb
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    networks:
+      - internal-net
+
+networks:
+  internal-net:
+    driver: bridge

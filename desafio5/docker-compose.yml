@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  users-service:
+    build: ./users
+    networks:
+      - app-net
+
+  orders-service:
+    build: ./orders
+    networks:
+      - app-net
+
+  gateway:
+    image: nginx:alpine
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - users-service
+      - orders-service
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge
